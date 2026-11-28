@@ -21,6 +21,7 @@ let
       users.${username}.imports = [
         ../modules/home
         agenix.homeManagerModules.default
+        inputs.eyo.homeModules.default
       ];
     };
   };
@@ -88,6 +89,7 @@ in
       modules = [
         ../modules/home
         agenix.homeManagerModules.default
+        inputs.eyo.homeModules.default
         { home = { inherit username homeDirectory; }; }
       ];
     };

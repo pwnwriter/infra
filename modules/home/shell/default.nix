@@ -2,10 +2,7 @@
   imports = [
     ./zsh.nix
     ./starship.nix
-    ./fzf.nix
-    ./zoxide.nix
-    ./direnv.nix
-    ./eza.nix
+    ./eyo.nix
     ./bat.nix
     ./btop.nix
     ./cli.nix

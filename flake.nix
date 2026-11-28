@@ -19,6 +19,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # ls, file manager, jumps, Ctrl+R history and .envrc loading in one binary
+    # (modules/home/shell/eyo.nix).
+    eyo = {
+      url = "github:pwnwriter/eyo";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
 
     # Rex server for elliot (machines/elliot/rex.nix). The preview channel

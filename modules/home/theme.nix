@@ -11,7 +11,7 @@
 # NixOS host (machines/elliot/desktop.nix does, to pick GNOME's light/dark).
 #
 # `variant` pins every tool that cannot follow the OS appearance itself,
-# which is all of them here (bat/yazi/eza/fzf/starship/btop).
+# which is all of them here (bat/starship/btop).
 { lib, ... }:
 let
   # <<< change this one line to reskin everything CLI >>>
@@ -195,7 +195,7 @@ let
     + "\n";
 
   # Minimal Evergarden tmTheme, generated from the active palette. Used by bat
-  # (`--theme`) and yazi (`syntect_theme`) for syntax-highlighted previews.
+  # (`--theme`) for syntax-highlighted previews.
   # Role assignments mirror upstream lua/evergarden/theme.lua:
   #   keyword=red  string=lime  constant=pink  func=green  type=yellow
   #   property=skye  operator=subtext0  delimiter=overlay1  comment=overlay2

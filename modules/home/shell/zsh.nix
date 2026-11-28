@@ -48,7 +48,7 @@
       v = "nvim";
       vim = "nvim";
 
-      cat = "bat";
+      cat = "eyo"; # highlighted on a terminal, plain bytes in a pipe
       cp = "cp -iv";
       bc = "bc -ql";
 
@@ -71,7 +71,6 @@
       bindkey -M viins '^E' edit-command-line
       bindkey -M vicmd '^E' edit-command-line
 
-      bindkey -s '^y' '^uyazi\n'
       bindkey -s '^z' '^ufg\n'
 
       function zle-keymap-select() {
