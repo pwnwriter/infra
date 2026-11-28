@@ -165,11 +165,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795890034,
-        "narHash": "sha256-rP01zWhBjLrO6gxAJxFgegjmHdrsYvVt5FB8RVzWJTc=",
+        "lastModified": 1795895640,
+        "narHash": "sha256-h+K0VRtL2a4agcQ6oLE0qjcAPbVW4QiMIprfkxomiFE=",
         "owner": "pwnwriter",
         "repo": "eyo",
-        "rev": "d984a9159455a34a9bc81f7bc401e80aeb5ecdd8",
+        "rev": "990ecc00c1dd4afdd47c98571dde0c33bd03b4f2",
         "type": "github"
       },
       "original": {
