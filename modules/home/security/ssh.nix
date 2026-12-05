@@ -39,6 +39,12 @@
         Hostname = "167.233.193.30";
         Port = 6969;
       };
+
+      # 100.x is a Tailscale address.
+      "pwnbows" = {
+        User = "nabee";
+        Hostname = "100.100.20.6";
+      };
     };
   };
 }
