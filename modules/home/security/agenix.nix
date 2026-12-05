@@ -6,12 +6,12 @@
     ];
 
     secrets = {
-      ssh-key = {
-        file = ../../../secrets/ssh-key.age;
+      ssh-personal = {
+        file = ../../../secrets/ssh-personal.age;
         path = "${config.xdg.dataHome}/ssh/id_rsa";
       };
-      gpg-key = {
-        file = ../../../secrets/gpg-key.age;
+      gpg-personal = {
+        file = ../../../secrets/gpg-personal.age;
       };
     };
   };

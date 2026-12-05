@@ -1,7 +1,8 @@
+# Private key: ~/.local/share/ssh/id_ed25519. See README.md.
 let
-  pwnwriter = "ssh-ed25519 aaaac3nzac1lzdi1nte5aaaailr9gkvky8ax9bbqv0tfwcpk31km7vuurnitttzpdfis agenix@pwnwriter";
+  pwnwriter = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILr9GKvky8ax9BbqV0TfWcpk31km7VUurniTttZPdfiS agenix@pwnwriter";
 in
 {
-  "ssh-key.age".publicKeys = [ pwnwriter ];
-  "gpg-key.age".publicKeys = [ pwnwriter ];
+  "ssh-personal.age".publicKeys = [ pwnwriter ];
+  "gpg-personal.age".publicKeys = [ pwnwriter ];
 }
