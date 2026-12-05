@@ -45,6 +45,30 @@ let
     rex.bind("cmd+s>l", "pane.focus.right")
     rex.bind("cmd+s>\\", "pane.split.right")
     rex.bind("cmd+s>-", "pane.split.down")
+
+    -- cmd+s then tab: back to the tab you came from, the way alt-tab works.
+    -- There is no built-in action for this. client.tab.previous is positional
+    -- (the tab to the left), not the last one focused. focus_history.reverse
+    -- walks this principal's own focus history, and not_window_id stops it
+    -- landing back in the tab we are already in. A window is a tab in Rex.
+    rex.action{
+      name        = "last_tab",
+      title       = "Go to Last Tab",
+      description = "Focus the tab that had focus before this one",
+      category    = "Navigation",
+      keywords    = "tab last recent back alt switch toggle",
+      run = function(ctx)
+        local info = rex.call("session.describe_block", {
+          session_id = ctx.session_id,
+          block_id   = ctx.block_id,
+        })
+        local window = info and info.block and info.block.window_id
+        if not window then return end
+        rex.call("focus_history.reverse", { not_window_id = window })
+      end,
+    }
+
+    rex.bind("cmd+s>tab", "last_tab")
   '';
 in
 {
