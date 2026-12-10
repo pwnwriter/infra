@@ -15,7 +15,7 @@ in
 
       pull.rebase = true;
 
-      credential.helper = if pkgs.stdenv.isDarwin then "osxkeychain" else "cache";
+      credential.helper = if pkgs.stdenv.hostPlatform.isDarwin then "osxkeychain" else "cache";
 
       help.autocorrect = 5;
 
@@ -26,7 +26,7 @@ in
 
     signing = {
       key = identity.signingKey;
-      signByDefault = pkgs.stdenv.isDarwin;
+      signByDefault = pkgs.stdenv.hostPlatform.isDarwin;
     };
   };
 }

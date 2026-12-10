@@ -64,7 +64,7 @@ in
 
       right_format = "$nix_shell";
 
-      character = if pkgs.stdenv.isDarwin then macos_prompt else linux_prompt;
+      character = if pkgs.stdenv.hostPlatform.isDarwin then macos_prompt else linux_prompt;
 
       directory = {
         style = "bold pink";

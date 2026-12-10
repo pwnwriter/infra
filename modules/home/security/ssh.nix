@@ -13,7 +13,7 @@
           TERM = "xterm-256color";
         };
       }
-      // (if pkgs.stdenv.isDarwin then { UseKeychain = "yes"; } else { });
+      // (if pkgs.stdenv.hostPlatform.isDarwin then { UseKeychain = "yes"; } else { });
 
       "fawn" = {
         User = "pwn";

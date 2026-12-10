@@ -14,7 +14,7 @@ in
       signing = {
         backend = "gpg";
         key = identity.signingKey;
-        sign-all = pkgs.stdenv.isDarwin;
+        sign-all = pkgs.stdenv.hostPlatform.isDarwin;
       };
 
       ui = {
