@@ -20,7 +20,7 @@
   };
 
   elliot = {
-    icon = "F313"; # nix snowflake
+    icon = "F120"; # terminal — the box the shells live on
     style = "skye";
     label = "Precision 7740";
   };
