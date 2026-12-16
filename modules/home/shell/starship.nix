@@ -92,7 +92,7 @@ in
       # block: a second surface is invisible against a light terminal.
       directory = {
         style = "bold fg:crust bg:${host.style}";
-        format = "[$path ]($style)[${sep}](fg:${host.style})";
+        format = "[$path ]($style)[${sep} ](fg:${host.style})";
         truncation_length = 1;
       };
 
