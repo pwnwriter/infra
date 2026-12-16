@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   lib,
   theme,
@@ -8,8 +9,8 @@ let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
   # Rex (superlogical.com/rex) is a closed beta macOS app installed by hand,
-  # like Ghostty was before it. There is no package and no Linux client yet,
-  # so this module only writes its config.
+  # like Ghostty was before it, so macOS gets a wrapper around the app's own
+  # binary. Linux has a real package in the flake, so it gets that.
   #
   # Rex imports Ghostty and iTerm palettes (the `client.theme.import` action),
   # so the Evergarden palettes in theme.nix feed it unchanged. Render
@@ -70,31 +71,35 @@ let
 
     rex.bind("cmd+s>tab", "last_tab")
   '';
+  # Rex never puts its CLI on PATH on macOS. Inside a block it exports
+  # REX_BIN_DIR and leaves the rest to you; outside one there is nothing at all,
+  # because a Mac app cannot write to /usr/local/bin without admin. This wrapper
+  # prefers the auto-updating install under Application Support, so it follows
+  # the app's own updates, and it is a script rather than a symlink because that
+  # path has spaces in it.
+  darwinCli = pkgs.writeShellScriptBin "rex" ''
+    for candidate in \
+      "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" \
+      "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" \
+      "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+    do
+      [ -x "$candidate" ] && exec "$candidate" "$@"
+    done
+    echo "rex: no Rex install found (is the app installed?)" >&2
+    exit 1
+  '';
+
+  # Same locked input the elliot server module uses, so client and server match.
+  linuxCli = inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex;
 in
 {
-  config = lib.mkIf isDarwin {
-    # Rex never puts its CLI on PATH. Inside a block it exports REX_BIN_DIR and
-    # leaves the rest to you; outside one there is nothing at all, because a Mac
-    # app cannot write to /usr/local/bin without admin. This wrapper prefers the
-    # auto-updating install under Application Support, so it follows the app's
-    # own updates, and it is a script rather than a symlink because that path
-    # has spaces in it.
-    home.packages = [
-      (pkgs.writeShellScriptBin "rex" ''
-        for candidate in \
-          "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" \
-          "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" \
-          "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
-        do
-          [ -x "$candidate" ] && exec "$candidate" "$@"
-        done
-        echo "rex: no Rex install found (is the app installed?)" >&2
-        exit 1
-      '')
-    ];
+  home.packages = [ (if isDarwin then darwinCli else linuxCli) ];
 
-    xdg.configFile = themeFiles // {
+  # The binds are cmd+s leader sequences, so the config stays macOS-only.
+  xdg.configFile = lib.mkIf isDarwin (
+    themeFiles
+    // {
       "rex/init.lua".text = initLua;
-    };
-  };
+    }
+  );
 }

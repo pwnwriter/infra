@@ -18,6 +18,7 @@ let
     home-manager = {
       useUserPackages = true;
       useGlobalPkgs = true;
+      extraSpecialArgs = { inherit inputs; };
       users.${username}.imports = [
         ../modules/home
         agenix.homeManagerModules.default
@@ -86,6 +87,7 @@ in
         inherit overlays;
         config.allowUnfree = true;
       };
+      extraSpecialArgs = { inherit inputs; };
       modules = [
         ../modules/home
         agenix.homeManagerModules.default
