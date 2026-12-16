@@ -21,28 +21,16 @@ let
 
   hostMark = "[${glyph host.icon}](${host.style})";
 
-  # Powerline separator (U+E0B0), so a segment can carry a background.
-  sep = glyph "E0B0";
-
-  # Text on a pill. The palette colours are mid-tones, so the readable
-  # foreground is whichever neutral is dark in the active variant: text on the
-  # light theme, crust on the dark one.
-  pillFg = if theme.isDark then "crust" else "text";
-
-  # Host pill: the mark on the host's own colour. The directory shares this
-  # background (see directory below), so they form one solid block.
-  hostPill = "[ ${glyph host.icon} ](fg:${pillFg} bg:${host.style})";
-
   macos_prompt = {
-    error_symbol = "[ ](fg:${pillFg} bg:red)[${sep}](fg:red) ";
-    vimcmd_symbol = "[ ](fg:${pillFg} bg:green)[${sep}](fg:green) ";
-    success_symbol = "[ ](fg:${pillFg} bg:orange)[${sep}](fg:orange) ";
+    error_symbol = "[ ](red)";
+    vimcmd_symbol = "[ ](green)";
+    success_symbol = "[ ](orange)";
   };
 
   linux_prompt = {
-    error_symbol = "[ ](fg:${pillFg} bg:red)[${sep}](fg:red) ";
-    vimcmd_symbol = "[ ](fg:${pillFg} bg:green)[${sep}](fg:green) ";
-    success_symbol = "[ ](fg:${pillFg} bg:orange)[${sep}](fg:orange) ";
+    error_symbol = "[ ](red)";
+    vimcmd_symbol = "[ ](green)";
+    success_symbol = "[ ](orange)";
   };
 in
 {
@@ -85,7 +73,7 @@ in
       };
 
       format = ''
-        ${hostPill}$directory$git_branch$git_status
+        ${hostMark} $directory$git_branch$git_status
         $character
       '';
 
@@ -93,11 +81,8 @@ in
 
       character = if pkgs.stdenv.hostPlatform.isDarwin then macos_prompt else linux_prompt;
 
-      # Shares the host pill's background, so the mark and the path read as one
-      # block: a second surface is invisible against a light terminal.
       directory = {
-        style = "bold fg:${pillFg} bg:${host.style}";
-        format = "[$path ]($style)[${sep} ](fg:${host.style})";
+        style = "bold pink";
         truncation_length = 1;
       };
 
