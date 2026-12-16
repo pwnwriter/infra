@@ -24,9 +24,9 @@ let
   # Powerline separator (U+E0B0), so a segment can carry a background.
   sep = glyph "E0B0";
 
-  # Host pill: the mark on the host's own colour, closing into the directory's
-  # surface so the two read as one bar.
-  hostPill = "[ ${glyph host.icon} ](fg:crust bg:${host.style})[${sep}](fg:${host.style} bg:surface0)";
+  # Host pill: the mark on the host's own colour. The directory shares this
+  # background (see directory below), so they form one solid block.
+  hostPill = "[ ${glyph host.icon} ](fg:crust bg:${host.style})";
 
   macos_prompt = {
     error_symbol = "[ ](red)";
@@ -88,9 +88,11 @@ in
 
       character = if pkgs.stdenv.hostPlatform.isDarwin then macos_prompt else linux_prompt;
 
+      # Shares the host pill's background, so the mark and the path read as one
+      # block: a second surface is invisible against a light terminal.
       directory = {
-        style = "bold fg:pink bg:surface0";
-        format = "[ $path ]($style)[${sep}](fg:surface0)";
+        style = "bold fg:crust bg:${host.style}";
+        format = "[$path ]($style)[${sep}](fg:${host.style})";
         truncation_length = 1;
       };
 
