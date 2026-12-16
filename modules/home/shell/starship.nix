@@ -21,6 +21,11 @@ let
 
   hostMark = "[${glyph host.icon}](${host.style})";
 
+  # Two-line rail: U+256D U+2500 over U+2570 U+2500. Plain box drawing, so it
+  # does not depend on a Nerd Font.
+  railTop = "[${glyph "256D"}${glyph "2500"} ](overlay1)";
+  railBot = "[${glyph "2570"}${glyph "2500"} ](overlay1)";
+
   macos_prompt = {
     error_symbol = "[ ](red)";
     vimcmd_symbol = "[ ](green)";
@@ -73,8 +78,8 @@ in
       };
 
       format = ''
-        ${hostMark} $directory$git_branch$git_status
-        $character
+        ${railTop}${hostMark} $directory$git_branch$git_status
+        ${railBot}$character
       '';
 
       right_format = "$nix_shell";
