@@ -8,7 +8,8 @@
 let
   hosts = import ../../hosts.nix;
 
-  # Nix has no \u escape, so spell codepoints through JSON.
+  # Nix has no \u escape, so spell codepoints through JSON. Keeps the glyphs
+  # auditable as numbers rather than invisible private-use characters.
   glyph = cp: builtins.fromJSON ''"\u${cp}"'';
 
   # Resolved at build time: the prompt never shells out to find where it is.
@@ -21,15 +22,15 @@ let
   hostMark = "[${glyph host.icon}](${host.style})";
 
   macos_prompt = {
-    error_symbol = "[ ](red)";
-    vimcmd_symbol = "[ ](green)";
-    success_symbol = "[ ](orange)";
+    error_symbol = "[ ](red)";
+    vimcmd_symbol = "[ ](green)";
+    success_symbol = "[ ](orange)";
   };
 
   linux_prompt = {
-    error_symbol = "[ ](red)";
-    vimcmd_symbol = "[ ](green)";
-    success_symbol = "[ ](orange)";
+    error_symbol = "[ ](red)";
+    vimcmd_symbol = "[ ](green)";
+    success_symbol = "[ ](orange)";
   };
 in
 {
@@ -71,8 +72,6 @@ in
           ;
       };
 
-      # The host mark leads the line: starship drops right_format when the line
-      # does not fit, which in a narrow rex split is exactly when it matters.
       format = ''
         ${hostMark} $directory$git_branch$git_status
         $character
@@ -99,16 +98,16 @@ in
         format = "[\\($all_status$ahead_behind\\)]($style) ";
         style = "bold green";
         conflicted = "󱣮";
-        up_to_date = " ";
-        untracked = " ";
+        up_to_date = " ";
+        untracked = " ";
         ahead = "⇡\${count}";
         diverged = "⇕⇡\${ahead_count}⇣\${behind_count}";
         behind = "⇣\${count}";
         stashed = "󰏗 ";
-        modified = " ";
+        modified = " ";
         staged = "[++\\($count\\)](green)";
         renamed = "󰖷 ";
-        deleted = " ";
+        deleted = " ";
       };
 
       nix_shell = {
@@ -116,7 +115,7 @@ in
         pure_msg = "pure";
         unknown_msg = "unknown";
         format = "[$symbol$state]($style)";
-        symbol = " ";
+        symbol = " ";
       };
     };
   };
