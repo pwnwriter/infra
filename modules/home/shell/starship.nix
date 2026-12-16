@@ -71,12 +71,14 @@ in
           ;
       };
 
+      # The host mark leads the line: starship drops right_format when the line
+      # does not fit, which in a narrow rex split is exactly when it matters.
       format = ''
-        $directory$git_branch$git_status
+        ${hostMark} $directory$git_branch$git_status
         $character
       '';
 
-      right_format = "$nix_shell ${hostMark}";
+      right_format = "$nix_shell";
 
       character = if pkgs.stdenv.hostPlatform.isDarwin then macos_prompt else linux_prompt;
 
