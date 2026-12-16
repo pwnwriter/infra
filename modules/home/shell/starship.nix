@@ -19,21 +19,23 @@ let
       style = "overlay1";
     };
 
-  # Powerline arrow (U+E0B0) as a plain separator, no background.
-  sep = glyph "E0B0";
+  hostMark = "[${glyph host.icon}](${host.style})";
 
-  hostMark = "[${glyph host.icon} ${sep}](${host.style})";
+  # Rail: U+256D U+2500 on top, U+2570 U+2500 U+2192 below. Box drawing plus a
+  # plain arrow, so it needs no Nerd Font.
+  railTop = "[${glyph "256D"}${glyph "2500"} ](subtext0)";
+  railBot = "[${glyph "2570"}${glyph "2500"}${glyph "2192"} ](subtext0)";
 
   macos_prompt = {
-    error_symbol = "[ ](red)[${sep}](red) ";
-    vimcmd_symbol = "[ ](green)[${sep}](green) ";
-    success_symbol = "[ ](orange)[${sep}](orange) ";
+    error_symbol = "[ ](red)";
+    vimcmd_symbol = "[ ](green)";
+    success_symbol = "[ ](orange)";
   };
 
   linux_prompt = {
-    error_symbol = "[ ](red)[${sep}](red) ";
-    vimcmd_symbol = "[ ](green)[${sep}](green) ";
-    success_symbol = "[ ](orange)[${sep}](orange) ";
+    error_symbol = "[ ](red)";
+    vimcmd_symbol = "[ ](green)";
+    success_symbol = "[ ](orange)";
   };
 in
 {
@@ -76,8 +78,8 @@ in
       };
 
       format = ''
-        ${hostMark} $directory$git_branch$git_status
-        $character
+        ${railTop}${hostMark} $directory$git_branch$git_status
+        ${railBot}$character
       '';
 
       right_format = "$nix_shell";
