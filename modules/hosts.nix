@@ -20,7 +20,7 @@
   };
 
   elliot = {
-    icon = "F085"; # cogs — the workhorse
+    icon = "F313"; # nix snowflake
     style = "skye";
     label = "Precision 7740";
   };
