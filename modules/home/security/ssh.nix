@@ -29,9 +29,9 @@
 
       # NVIDIA box. Tailscale MagicDNS name, so it resolves on the LAN and
       # from anywhere once it has joined the tailnet.
-      "skyup" = {
+      "tyrell" = {
         User = "pwn";
-        Hostname = "skyup";
+        Hostname = "tyrell";
       };
 
       "eipi" = {
@@ -45,12 +45,6 @@
         User = "eipi";
         Hostname = "167.233.193.30";
         Port = 6969;
-      };
-
-      # 100.x is a Tailscale address.
-      "pwnbows" = {
-        User = "nabee";
-        Hostname = "100.100.20.6";
       };
     };
   };

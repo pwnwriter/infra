@@ -54,7 +54,7 @@
     # NixOS
     nixosConfigurations = {
       elliot = import ./machines/elliot { inherit inputs; };
-      skyup = import ./machines/skyup { inherit inputs; };
+      tyrell = import ./machines/tyrell { inherit inputs; };
     };
 
     # home-manager (linux)
