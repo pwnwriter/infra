@@ -21,10 +21,12 @@ let
 
   hostMark = "[${glyph host.icon}](${host.style})";
 
-  # Two-line rail: U+256D U+2500 over U+2570 U+2500. Plain box drawing, so it
-  # does not depend on a Nerd Font.
-  railTop = "[${glyph "256D"}${glyph "2500"} ](overlay1)";
-  railBot = "[${glyph "2570"}${glyph "2500"} ](overlay1)";
+  # Powerline separator (U+E0B0), so a segment can carry a background.
+  sep = glyph "E0B0";
+
+  # Host pill: the mark on the host's own colour, closing into the directory's
+  # surface so the two read as one bar.
+  hostPill = "[ ${glyph host.icon} ](fg:crust bg:${host.style})[${sep}](fg:${host.style} bg:surface0)";
 
   macos_prompt = {
     error_symbol = "[ ](red)";
@@ -78,8 +80,8 @@ in
       };
 
       format = ''
-        ${railTop}${hostMark} $directory$git_branch$git_status
-        ${railBot}$character
+        ${hostPill}$directory$git_branch$git_status
+        $character
       '';
 
       right_format = "$nix_shell";
@@ -87,7 +89,8 @@ in
       character = if pkgs.stdenv.hostPlatform.isDarwin then macos_prompt else linux_prompt;
 
       directory = {
-        style = "bold pink";
+        style = "bold fg:pink bg:surface0";
+        format = "[ $path ]($style)[${sep}](fg:surface0)";
         truncation_length = 1;
       };
 
