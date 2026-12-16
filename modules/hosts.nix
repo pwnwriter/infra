@@ -21,13 +21,13 @@
 
   elliot = {
     icon = "F120"; # terminal — the box the shells live on
-    style = "skye";
+    style = "blue";
     label = "Precision 7740";
   };
 
   tyrell = {
     icon = "F2DB"; # microchip
-    style = "green";
+    style = "cherry";
     label = "RTX 4060 laptop";
   };
 
