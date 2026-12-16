@@ -19,18 +19,21 @@ let
       style = "overlay1";
     };
 
-  hostMark = "[${glyph host.icon}](${host.style})";
+  # Powerline arrow (U+E0B0) as a plain separator, no background.
+  sep = glyph "E0B0";
+
+  hostMark = "[${glyph host.icon} ${sep}](${host.style})";
 
   macos_prompt = {
-    error_symbol = "[ ](red)";
-    vimcmd_symbol = "[ ](green)";
-    success_symbol = "[ ](orange)";
+    error_symbol = "[ ](red)[${sep}](red) ";
+    vimcmd_symbol = "[ ](green)[${sep}](green) ";
+    success_symbol = "[ ](orange)[${sep}](orange) ";
   };
 
   linux_prompt = {
-    error_symbol = "[ ](red)";
-    vimcmd_symbol = "[ ](green)";
-    success_symbol = "[ ](orange)";
+    error_symbol = "[ ](red)[${sep}](red) ";
+    vimcmd_symbol = "[ ](green)[${sep}](green) ";
+    success_symbol = "[ ](orange)[${sep}](orange) ";
   };
 in
 {
