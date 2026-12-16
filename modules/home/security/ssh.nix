@@ -27,6 +27,13 @@
         Hostname = "elliot";
       };
 
+      # NVIDIA box. Tailscale MagicDNS name, so it resolves on the LAN and
+      # from anywhere once it has joined the tailnet.
+      "skyup" = {
+        User = "pwn";
+        Hostname = "skyup";
+      };
+
       "eipi" = {
         User = "pwn";
         Hostname = "161.153.39.31";

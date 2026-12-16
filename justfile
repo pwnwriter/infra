@@ -9,6 +9,7 @@ _default:
     @printf "│  darlene    macOS  (Mac Mini)                │\n"
     @printf "│  whiterose  macOS  (MacBook M4)              │\n"
     @printf "│  elliot     NixOS  (Precision 7740)          │\n"
+    @printf "│  skyup      NixOS  (NVIDIA box)              │\n"
     @printf "│  dom        Linux  (Ubuntu server)           │\n"
     @printf "╰──────────────────────────────────────────────╯\n"
     @printf "\n  usage: just r <machine>\n\n"
@@ -59,7 +60,7 @@ flake-update:
     @echo "Syncing latest git rev"
     @nix flake update
 
-# Rebuild a machine: just rebuild <darlene|whiterose|elliot|dom>
+# Rebuild a machine: just rebuild <darlene|whiterose|elliot|skyup|dom>
 rebuild machine *args:
     @case "{{machine}}" in \
         darlene) \
@@ -71,11 +72,14 @@ rebuild machine *args:
         elliot) \
             just _banner "NixOS" ".#elliot"; \
             nh os switch ".#elliot" {{args}} ;; \
+        skyup) \
+            just _banner "NixOS" ".#skyup"; \
+            nh os switch ".#skyup" {{args}} ;; \
         dom) \
             just _banner "Linux" ".#dom"; \
             nh home switch ".#dom" {{args}} ;; \
         *) \
             echo "Unknown machine: {{machine}}"; \
-            echo "Available: darlene, whiterose, elliot, dom"; \
+            echo "Available: darlene, whiterose, elliot, skyup, dom"; \
             exit 1 ;; \
     esac
