@@ -1,5 +1,6 @@
 { inputs }:
 (import ../lib.nix { inherit inputs; }).mkNixos {
+  hostName = "tyrell";
   modules = [
     ./hardware.nix
     ./system.nix

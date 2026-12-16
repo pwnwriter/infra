@@ -1,21 +1,35 @@
 {
-  lib,
   pkgs,
   theme,
+  hostName,
   ...
 }:
 
 let
+  hosts = import ../../hosts.nix;
+
+  # Nix has no \u escape, so spell codepoints through JSON.
+  glyph = cp: builtins.fromJSON ''"\u${cp}"'';
+
+  # Resolved at build time: the prompt never shells out to find where it is.
+  host =
+    hosts.${hostName} or {
+      icon = "F128"; # unknown host — question mark
+      style = "overlay1";
+    };
+
+  hostMark = "[${glyph host.icon}](${host.style})";
+
   macos_prompt = {
-    error_symbol = "[ ](red)";
-    vimcmd_symbol = "[ ](green)";
-    success_symbol = "[ ](orange)";
+    error_symbol = "[ ](red)";
+    vimcmd_symbol = "[ ](green)";
+    success_symbol = "[ ](orange)";
   };
 
   linux_prompt = {
-    error_symbol = "[ ](red)";
-    vimcmd_symbol = "[ ](green)";
-    success_symbol = "[ ](orange)";
+    error_symbol = "[ ](red)";
+    vimcmd_symbol = "[ ](green)";
+    success_symbol = "[ ](orange)";
   };
 in
 {
@@ -62,7 +76,7 @@ in
         $character
       '';
 
-      right_format = "$nix_shell";
+      right_format = "$nix_shell ${hostMark}";
 
       character = if pkgs.stdenv.hostPlatform.isDarwin then macos_prompt else linux_prompt;
 
@@ -83,16 +97,16 @@ in
         format = "[\\($all_status$ahead_behind\\)]($style) ";
         style = "bold green";
         conflicted = "󱣮";
-        up_to_date = " ";
-        untracked = " ";
+        up_to_date = " ";
+        untracked = " ";
         ahead = "⇡\${count}";
         diverged = "⇕⇡\${ahead_count}⇣\${behind_count}";
         behind = "⇣\${count}";
         stashed = "󰏗 ";
-        modified = " ";
+        modified = " ";
         staged = "[++\\($count\\)](green)";
         renamed = "󰖷 ";
-        deleted = " ";
+        deleted = " ";
       };
 
       nix_shell = {
@@ -100,7 +114,7 @@ in
         pure_msg = "pure";
         unknown_msg = "unknown";
         format = "[$symbol$state]($style)";
-        symbol = " ";
+        symbol = " ";
       };
     };
   };

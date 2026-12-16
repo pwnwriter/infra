@@ -1,5 +1,6 @@
 { inputs }:
 (import ../lib.nix { inherit inputs; }).mkDarwin {
+  hostName = "darlene";
   modules = [
     { services.tailscale.enable = true; }
     ./always-on.nix

@@ -3,7 +3,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "tyrell";
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/New_York";
