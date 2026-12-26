@@ -10,7 +10,7 @@
     # language servers
     lua-language-server
     bash-language-server
-    nixd
+    nil
     tinymist
   ];
 }
